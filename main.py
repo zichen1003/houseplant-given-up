@@ -31,6 +31,8 @@ def write_atomically(path: str, text: str) -> None:
 def main() -> None:
     assert 1 <= len(LINE) <= 160, f"line must be 1-160 characters, got {len(LINE)}"
     assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    # No stray padding: the file must hold exactly the line itself.
+    assert LINE == LINE.strip(), "line must not have leading/trailing whitespace"
 
     try:
         write_atomically("/output/entry.txt", LINE)
